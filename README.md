@@ -45,3 +45,9 @@ Tests cover part-number and alias search, filtering, favorites, import/export pe
 ## License
 
 MIT.
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://component-vault.onrender.com](https://component-vault.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://component-vault.onrender.com -->
