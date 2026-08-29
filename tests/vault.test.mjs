@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: vault.test.mjs
+ * PURPOSE: Exercises Electronics Component Vault's domain behavior, validation, persistence, reporting, and safety boundaries with the Node.js test runner.
+ * ============================================================
+ */
+
 import assert from "node:assert/strict";import { mkdtemp,rm } from "node:fs/promises";import { tmpdir } from "node:os";import { join } from "node:path";import test from "node:test";import { addComponent,createVault,filterComponents,searchComponents,toggleFavorite,validateComponent,validateVault,vaultCsv } from "../src/model.mjs";import { loadVault,saveVault } from "../src/store.mjs";import { reportHtml,validateImportedVault } from "../src/report.mjs";
 function sample(){return{partNumber:"TEST-OP",category:"op-amp",manufacturer:"Test Corp",package:"SOIC-8",specs:{"Input type":"example"},description:"Sourced test record.",applications:["signal conditioning"],aliases:["TEST-AMP"],datasheetUrl:"https://example.com/datasheet",provenance:{kind:"manufacturer",sourceName:"Test Corp",sourceUrl:"https://example.com",note:"Test provenance."}};}
 test("searches part numbers, descriptions, and aliases",()=>{let vault=addComponent(createVault(),sample());assert.equal(searchComponents(vault.components,"test-amp").length,1);assert.equal(searchComponents(vault.components,"conditioning").length,1);});

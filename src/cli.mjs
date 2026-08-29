@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+/*
+ * ============================================================
+ * FILE: cli.mjs
+ * PURPOSE: Implements Electronics Component Vault's command-line interface and coordinates validation, persistence, report generation, and local serving.
+ * ============================================================
+ */
+
 import { createReadStream,existsSync } from "node:fs";import { mkdir,readFile,stat,writeFile } from "node:fs/promises";import { createServer } from "node:http";import { basename,dirname,extname,resolve } from "node:path";import { addComponent,createVault,searchComponents,vaultCsv } from "./model.mjs";import { reportHtml,writeReport } from "./report.mjs";import { loadVault,saveVault } from "./store.mjs";
 const usage=`Component Vault — offline provenance-aware component reference\n\nUsage:\n  component-vault init [--out data/vault.json]\n  component-vault add --vault data/vault.json --part-number PART --category resistor --description TEXT [--manufacturer NAME] [--package NAME] [--alias ALIAS] [--application TEXT] [--provenance-kind example|manufacturer|distributor|community] [--source-name NAME] [--source-url URL] [--datasheet-url URL]\n  component-vault search --vault data/vault.json QUERY\n  component-vault import --vault data/vault.json --file incoming.json\n  component-vault export --vault data/vault.json --format json|csv|html --out PATH\n  component-vault demo [--out reports/demo]\n  component-vault serve <report-directory> [--port 4057]`;
 function parse(args){const values=new Map(),positional=[];for(let i=0;i<args.length;i+=1){const token=args[i];if(token==="--")continue;if(!token.startsWith("--")){positional.push(token);continue;}const[key,inline]=token.split("=",2);values.set(key,inline??args[++i]);}return{values,positional};}const get=(input,key,fallback)=>input.values.get(key)??fallback;const print=value=>process.stdout.write(`${JSON.stringify(value,null,2)}\n`);

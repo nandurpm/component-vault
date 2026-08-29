@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: store.mjs
+ * PURPOSE: Loads, validates, and persists Electronics Component Vault records in local JSON or SQLite storage.
+ * ============================================================
+ */
+
 import { mkdir,readFile,writeFile } from "node:fs/promises";
 import { dirname,resolve } from "node:path";
 import { validateVault } from "./model.mjs";
