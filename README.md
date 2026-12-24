@@ -14,7 +14,7 @@
 
 ## Local Linux and Windows use
 
-Install **Node.js 22+** and pnpm. This is a portable local application, not a hosted service or native installer, and has no public website URL.
+Install **Node.js 22+** and pnpm. This is a portable local application, not a native installer. A separate public synthetic demo is linked below.
 
 | Task | Linux / macOS shell | Windows PowerShell or Command Prompt |
 |---|---|---|
@@ -25,7 +25,7 @@ Install **Node.js 22+** and pnpm. This is a portable local application, not a ho
 | Export dashboard | `./run-local.sh export --vault data/vault.json --format html --out reports/vault.html` | `run-local.cmd export --vault data\vault.json --format html --out reports\vault.html` |
 | Serve a finished report on a chosen local port | `./run-local.sh serve reports/demo --port=4057` | `run-local.cmd serve reports\demo --port=4057` |
 
-The report server binds only to `127.0.0.1`. Browser favorites, imports, and comparisons remain in that tab until you download the resulting JSON and intentionally save or import it with the CLI.
+The local report server binds only to `127.0.0.1` and serves only the three generated report files. Do not use it to share arbitrary local files. Browser favorites, imports, and comparisons remain in that tab until you download the resulting JSON and intentionally save or import it with the CLI.
 
 ## Adding a sourced record
 
@@ -40,7 +40,7 @@ pnpm check
 pnpm demo
 ```
 
-Tests cover part-number and alias search, filtering, favorites, import/export persistence, versioned schema validation, and dashboard controls.
+Tests cover part-number and alias search, filtering, favorites, duplicate identities, safe import/export persistence, versioned schema validation, CSV escaping, dashboard controls, and synthetic-host isolation. CSV prefixes spreadsheet-like formulas as text; use JSON for exact data round-trips.
 
 ## License
 
@@ -67,13 +67,13 @@ pnpm install
 
 ### Open it locally
 
-Start the local web/report server:
+Start the local synthetic demo server (to serve a vault you created, use the `export` and `serve` commands above):
 
 ```bash
 pnpm start
 ```
 
-Then open the URL printed by the terminal. The production report hosts use http://localhost:4080 unless a different PORT value is set. To choose another port, use PORT=5050 pnpm start on Linux/macOS or set PORT=5050 && pnpm start in Windows Command Prompt.
+Then open the URL printed by the terminal. The demo host uses http://127.0.0.1:4080 locally unless a different PORT value is set. On Render, only the bundled example fixture is served; local report directories are never scanned. To choose another port, use PORT=5050 pnpm start on Linux/macOS or set PORT=5050 && pnpm start in Windows Command Prompt.
 
 
 ### Use the hosted version
